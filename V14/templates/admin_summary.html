@@ -1,0 +1,136 @@
+{% extends 'layout.html' %}
+
+
+{% block mybody %}
+
+    <h1 style="text-align: center;"> <i>Summary</i> </h1>
+
+    <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light"> -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #5cb0ff;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+            <img src="/static/images/logo.png" alt="logo" width="45" height="45" class="d-inline-block align-text-top">
+            </a>
+
+            
+            <style>
+            .navbar-brand {
+                font-size: 1.5rem;    /* size adjust */
+                font-weight: bold;    /* font type */
+            }
+        </style>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/dashboard/1">Home</a>
+                </li>
+                
+                
+                <li class="nav-item">
+                <a class="nav-link" href="/update_users/1">Users</a>     <!-- check with all users update one by one-->
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link" href="/quizzes/1">Quizzes</a>
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link" href="/summary/1">Summary</a>
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link" href="/logout">Logout</a>
+                </li>
+                
+
+
+                <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Dropdown
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#">Action</a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                </li> -->
+            
+
+
+            </ul>
+            <form class="d-flex" method="GET" action="/search_admin/1">
+                <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-warning" type="submit">Search</button>
+            </form>
+            
+            <span class="navbar-text">
+                Hello {{user.full_name}}!
+            </span>
+            <style>
+                .navbar-text {
+                    font-weight: bold;
+                    font-style: italic;
+                    color: white;  
+                    margin-left: 20px;      /* Space sizing */
+                }
+            </style>
+                
+            </div>
+        </div>
+    </nav>
+
+
+<!-- NEED TO DO "QUIZ DASHBOARD" Like TABLE -->
+
+
+
+    <h3 class="mt-4">Subject Wise Top Scores</h3>
+    <table class="table table-bordered center">
+        <thead class="table-primary">
+            <tr>
+                <th>Subject</th>
+                <th>Top Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sc in sub_top_sc %}
+                <tr>
+                    <td>{{ sc.sub_name }}</td>
+                    <td>{{ sc.top_sc }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- User Attempts Table -->
+    <h3 class="mt-4">Subject Wise User Attempts</h3>
+    <table class="table table-bordered center">
+        <thead class="table-primary">
+            <tr>
+                <th>Subject</th>
+                <th>User Attempts</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for atmpt in sub_user_atmpt %}
+                <tr>
+                    <td>{{ atmpt.subject_name }}</td>
+                    <td>{{ atmpt.user_attempts }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+
+  
+    
+{% endblock %}

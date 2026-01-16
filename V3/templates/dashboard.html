@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+
+
+{% block mybody %}
+
+    <h1 style="text-align: center;"> Dashboard </h1>
+
+    Hello {{user.full_name}}!
+    your uid : {{user.id}}
+
+    <a href="/update/{{user.id}}"> Update </a>
+    
+{% endblock %}

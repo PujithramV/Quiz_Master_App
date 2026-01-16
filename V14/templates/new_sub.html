@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block mybody %}
+    <h1 style="text-align: center;"> Add Subject </h1>
+    
+    <form method="post" to="/new_sub">
+        <div class="input-group">
+            <span class="input-group-text">Subject Name</span>
+            <input type="text" name="Subject" class="form-control">
+        </div>
+        <br>
+        <div class="input-group">
+            <span class="input-group-text">Subject Description</span>
+            <input type="text" name="About" class="form-control">
+        </div>
+
+        <br>
+
+        <button type="submit" class="btn btn-outline-success" value="Register">Add</button>
+    </form>
+
+{% endblock %}

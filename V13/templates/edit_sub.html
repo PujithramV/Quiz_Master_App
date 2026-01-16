@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+
+{% block mybody %}
+    <h1 style="text-align: center;"> Edit Subject </h1>
+    
+    <form method="post" to="/sub_edit">
+        <div class="input-group">
+            <span class="input-group-text">Subject Name</span>
+            <input type="text" name="Subject" class="form-control" value="{{subject.sub_name}}">
+        </div>
+        <br>
+        <div class="input-group">
+            <span class="input-group-text">Subject Description</span>
+            <input type="text" name="About" class="form-control" value="{{subject.sub_about}}">
+        </div>
+
+        <br>
+
+        <a href="/dashboard/1" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-outline-success" value="Register">Update</button>
+    </form>
+
+{% endblock %}

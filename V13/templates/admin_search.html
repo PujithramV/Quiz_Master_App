@@ -1,0 +1,201 @@
+{% extends 'layout.html' %}
+
+
+{% block mybody %}
+
+    <h1 style="text-align: center;"> Searched Results for {{query}} </h1>
+
+    <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light"> -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #5cb0ff;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+            <img src="/static/images/logo.png" alt="logo" width="45" height="45" class="d-inline-block align-text-top">
+            </a>
+
+            
+            <style>
+            .navbar-brand {
+                font-size: 1.5rem;    /* size adjust */
+                font-weight: bold;    /* font type */
+            }
+        </style>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/dashboard/1">Home</a>
+                </li>
+                
+                <li class="nav-item">
+                <a class="nav-link" href="/update_users">Users</a>     <!-- check with all users update one by one-->
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link" href="/quizzes">Quizzes</a>
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link" href="/summary">Summary</a>
+                </li>
+
+                <li class="nav-item">
+                <a class="nav-link" href="/logout">Logout</a>
+                </li>
+                
+
+
+                <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Dropdown
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#">Action</a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                </li> -->
+            
+
+
+            </ul>
+            <form class="d-flex" method="GET" action="/search_admin/1">
+                <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-warning" type="submit">Search</button>
+            </form>
+            
+            <style>
+                .navbar-text {
+                    margin-left: 20px;      /* Space sizing */
+                }
+            </style>
+                
+            </div>
+        </div>
+    </nav>
+
+
+<!-- NEED TO DO "QUIZ DASHBOARD" Like TABLE -->
+
+
+    <div class="container mt-5">
+        
+        <!-- Users -->
+        {% if users %}
+            <h3 class="mt-4">Users</h3>
+            <ul class="list-group">
+                {% for user in users %}
+                    <li class="list-group-item">
+                        User Full Name : <b>{{ user.full_name }}</b>
+                        <br>
+                        <br>
+                        Mail ID : (<b>{{ user.user_name }}</b>)
+                        <br>
+                        <br>
+                        Courses : <b>{{ user.stream }}</b>
+                        <br>
+                        <br>
+                        DOB : <b>{{ user.DOB }}</b>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Subjects -->
+        {% if subjects %}
+            <h3 class="mt-4">Subjects</h3>
+            <ul class="list-group">
+                {% for subject in subjects %}
+                    <li class="list-group-item">
+                        Subject Name : <b>{{ subject.sub_name }}</b>
+                        <br>
+                        <br>
+                        About : <b>{{ subject.sub_about }}</b>
+                        <br>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Chapters -->
+        {% if chapters %}
+            <h3 class="mt-4">Chapters</h3>
+            <ul class="list-group">
+                {% for chapter in chapters %}
+                    <li class="list-group-item">
+                        Chapter Name : <b>{{ chapter.chap_name }}</b>
+                        <br>
+                        <br>
+                        About : <b>{{ chapter.chap_about }}</b>
+                        <br>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Quizzes -->
+        {% if quizzes %}
+            <h3 class="mt-4">Quizzes</h3>
+            <ul class="list-group">
+                {% for quiz in quizzes %}
+                    <li class="list-group-item">
+                        Quiz Name : <b>{{ quiz.qz_name }}</b>
+                        <br>
+                        <br>
+                        Date : <b>{{ quiz.date }}</b>
+                        <br>
+                        <br>
+                        Time : <b>{{ quiz.time }}</b>
+                        <br>
+                        <br>
+                        Duration : <b>{{ quiz.time_dur }}</b>
+                        <br>
+                        <br>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Questions -->
+        {% if questions %}
+            <h3 class="mt-4">Questions</h3>
+            <ul class="list-group">
+                {% for question in questions %}
+                    <li class="list-group-item">
+                        Question Statement : <b>{{ question.ques_stat }}</b>
+                        <br>
+                        <br>
+                        Option (a) : <b>{{ question.opt_1 }}</b>
+                        <br>
+                        <br>
+                        Option (b) : <b>{{ question.opt_2 }}</b>
+                        <br>
+                        <br>
+                        Option (c) : <b>{{ question.opt_3 }}</b>
+                        <br>
+                        <br>
+                        Option (d) : <b>{{ question.opt_4 }}</b>
+                        <br>
+                        <br>
+                        Correct Option : <b>{{ question.opt_c }}</b>
+                        <br>
+                        <br>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- None -->
+        {% if not users and not subjects and not chapters and not quizzes and not questions %}
+            <p class="mt-4"> <b>No results found.</b> </p>
+        {% endif %}
+    </div>
+    
+{% endblock %}

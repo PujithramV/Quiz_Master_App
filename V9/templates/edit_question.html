@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+
+{% block mybody %}
+    <h1 style="text-align: center;"> Edit Question </h1>
+    
+    <form method="post" to="/question_edit">
+        <div class="input-group">
+            <span class="input-group-text">Question Statement</span>
+            <input type="text" name="Name" class="form-control">
+        </div>
+        <br>
+
+
+
+        <!-- Need to Put up OPTIONS --- ABCD ; and also Correct option -->
+
+
+        <p style="margin-left: 50px; font-style: italic; font-weight: bold;">
+            Choose the Correct Option (Only One Option is Correct)
+        </p>
+
+        
+        <div class="input-group">
+            <span class="input-group-text">Option (a)</span>
+            <input type="text" name="opt1" class="form-control">
+        </div>
+
+        <div class="input-group">
+            <span class="input-group-text">Option (b)</span>
+            <input type="text" name="opt2" class="form-control">
+        </div>
+
+        <div class="input-group">
+            <span class="input-group-text">Option (c)</span>
+            <input type="text" name="opt3" class="form-control">
+        </div>
+        
+        <div class="input-group">
+            <span class="input-group-text">Option (d)</span>
+            <input type="text" name="opt4" class="form-control">
+        </div>
+        <br>
+        
+
+
+        <div class="mb-3">
+            <label for="correct-option-dropdown" class="form-label">Correct Option:</label>
+            <select id="correct-option-dropdown" name="opt_c" class="form-select">
+                <option value="" disabled selected>Select Correct Option</option>
+                <option value="Option (a)">Option (a)</option>
+                <option value="Option (b)">Option (b)</option>
+                <option value="Option (c)">Option (c)</option>
+                <option value="Option (d)">Option (d)</option>
+            </select>
+        </div>
+
+
+
+        <br>
+
+        <a href="/dashboard_quiz/{{quiz_id}}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-outline-success" value="Register">Update</button>
+    </form>
+
+{% endblock %}

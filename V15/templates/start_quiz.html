@@ -1,0 +1,98 @@
+{% extends 'layout.html' %}
+
+
+{% block mybody %}
+
+    <h1 style="text-align: center;"> Quiz <i>{{qz_name}}</i></h1>
+
+
+    <div class="question-number text-start mb-4" id="question-number">Q-No. {{ index }}/{{ total_qs }}</div>
+
+    <style>
+        .question-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+
+    
+    <form method="post" to="/quiz_start">
+        <div class="input-group">
+            <span class="input-group-text">Question</span>
+            <span type="text" name="Name" class="form-control"> {{curr_ques.ques_stat}} </span>
+        </div>
+        <br>
+
+    
+
+
+        <p style="margin-left: 50px; font-style: italic; font-weight: bold;">
+            Choose the Correct Option (Only One Option is Correct)
+        </p>
+
+        <br>
+
+        <div class="form-check spacing">
+            <input class="form-check-input" type="radio" name="answer" id="exampleRadios1" value="Option (a)" checked>
+            <label class="form-check-label" for="exampleRadios1">
+                {{opt1}}
+            </label>
+        </div>
+
+        <br>
+
+        <div class="form-check spacing">
+            <input class="form-check-input" type="radio" name="answer" id="exampleRadios2" value="Option (b)">
+            <label class="form-check-label" for="exampleRadios2">
+                {{opt2}}
+            </label>
+        </div>
+        <br>
+
+        <div class="form-check spacing">
+            <input class="form-check-input" type="radio" name="answer" id="exampleRadios3" value="Option (c)">
+            <label class="form-check-label" for="exampleRadios3">
+                {{opt3}}
+            </label>
+        </div>
+        <br>
+
+        <div class="form-check spacing">
+            <input class="form-check-input" type="radio" name="answer" id="exampleRadios4" value="Option (d)">
+            <label class="form-check-label" for="exampleRadios4">
+                {{opt4}}
+            </label>
+        </div>
+        
+        <br>
+
+            <style>
+                .spacing {
+                    margin-left: 30px; /* Adjust spacing as needed */
+                }
+            </style>
+
+        <br>
+        <br>
+
+        <div class="btn-container">
+            <button type="submit" class="btn btn-outline-success" value="Register">Save and Next</button>
+            <a href="/result/{{qz_id}}/{{user_id}}" class="btn btn-outline-secondary">Submit</a>
+        </div>
+
+
+        <style>
+            .btn-container {
+                display: flex;
+                align-items: center;  /* Aligns buttons in a straight line */
+                justify-content: space-between; /* Keeps spacing correct */
+            }            
+        </style>
+        
+
+
+    </form>
+
+    
+{% endblock %}

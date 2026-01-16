@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+
+{% block mybody %}
+    <h1 style="text-align: center;"> Edit Chapter </h1>
+    
+    <form method="post" to="/chap_edit">
+        <div class="input-group">
+            <span class="input-group-text">Chapter Name</span>
+            <input type="text" name="Chapter" class="form-control">
+        </div>
+        <br>
+        <div class="input-group">
+            <span class="input-group-text">Chapter Description</span>
+            <input type="text" name="About" class="form-control">
+        </div>
+
+        <br>
+
+        <a href="/dashboard_sub/{{sub_id}}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-outline-success" value="Register">Update</button>
+    </form>
+
+{% endblock %}

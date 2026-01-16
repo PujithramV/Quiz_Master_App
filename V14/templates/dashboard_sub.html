@@ -1,0 +1,146 @@
+{% extends 'layout.html' %}
+
+
+{% block mybody %}
+
+    <h1 style="text-align: center;"> {{subjects.sub_name}} </h1>
+
+    <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light"> -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #5cb0ff;">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img src="/static/images/logo.png" alt="logo" width="45" height="45" class="d-inline-block align-text-top">
+          </a>
+
+          
+          <style>
+            .navbar-brand {
+              font-size: 1.5rem;    /* size adjust */
+              font-weight: bold;    /* font type */
+            }
+        </style>
+
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/dashboard/1">Home</a>
+              </li>
+              
+              <li class="nav-item">
+                <a class="nav-link" href="/update_users">Users</a>     <!-- check with all users update one by one-->
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/quizzes">Quizzes</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/summary">Summary</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/logout">Logout</a>
+              </li>
+              
+
+
+              <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Dropdown
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="#">Action</a></li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+              </li> -->
+            
+
+
+            </ul>
+            <form class="d-flex" method="GET" action="/search_admin/1">
+              <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-warning" type="submit">Search</button>
+            </form>
+            
+            <style>
+                .navbar-text {
+                    margin-left: 20px;      /* Space sizing */
+                }
+            </style>
+              
+          </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th scope="col">Chapter Code</th>
+          <th scope="col">Chapter Name</th>
+          <th scope="col">About</th>
+          <th scope="col">Operation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for chapter in chapters %}
+          <tr>
+            <th scope="row">{{chapter.chap_id}}</th>
+              <td>{{chapter.chap_name}}</td>
+              <td>{{chapter.chap_about}}</td>
+              <td>
+                <div class="d-flex gap-2">
+                  
+                  <a href="/dashboard_chap/{{chapter.chap_id}}">
+                    <button type="button" class="btn btn-outline-success">Open</button>
+                  </a>
+  
+                  <a href="/chap_edit/{{chapter.chap_id}}">
+                    <button type="button" class="btn btn-outline-info">Edit</button>
+                  </a>
+  
+                  <form method="POST" action="/delete_chapter/{{chapter.chap_id}}">
+                    <button type="submit" class="btn btn-outline-danger" data-bs-toggle="popover" data-bs-trigger="hover" title="Warning! It's Irreversible Action" data-bs-content="Are you sure you want to delete this item?">
+                      Delete
+                    </button>
+                  </form>
+
+                  <!-- Not using "2-Step Deletion", as it requires MODALS with JS -->
+
+                </div>
+
+              </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    
+
+
+    <div class="d-flex gap-2">
+
+      <a href="/dashboard/1">
+        <button type="button" class="btn btn-outline-primary">All Subjects</button>
+      </a>
+    
+      <a href="/new_chap/{{subjects.sub_id}}">
+        <button type="button" class="btn btn-outline-success">New Chapter</button>
+      </a>
+
+    </div>
+    
+
+{% endblock %}

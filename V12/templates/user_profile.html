@@ -1,0 +1,140 @@
+{% extends 'layout.html' %}
+
+
+{% block mybody %}
+
+    <h1 style="text-align: center;"> My Profile </h1>
+
+    <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light"> -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #5cb0ff;">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img src="/static/images/logo.png" alt="logo" width="45" height="45" class="d-inline-block align-text-top">
+          </a>
+
+          
+          <style>
+            .navbar-brand {
+              font-size: 1.5rem;    /* size adjust */
+              font-weight: bold;    /* font type */
+            }
+        </style>
+
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/user_dashboard/{{user.id}}">Home</a>
+              </li>
+              
+              
+              <li class="nav-item">
+                <a class="nav-link" href="/user_profile/{{user.id}}">Profile</a>     <!-- check with all users update one by one-->
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/user_scores/{{user.id}}">Scores</a>     
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/user_summary/{{user.id}}">Summary</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/logout">Logout</a>
+              </li>
+              
+
+
+              <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Dropdown
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="#">Action</a></li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+              </li> -->
+            
+
+
+            </ul>
+            <form class="d-flex" method="GET" action="/search/{{user.id}}">
+              <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-warning" type="submit">Search</button>
+            </form>
+              
+          </div>
+        </div>
+    </nav>
+
+
+    
+    <div class="container mt-5">
+        <div class="card p-4">
+
+            <div class="mb-3">
+                <strong> Your Name : </strong>
+                <span>{{user.full_name}}</span>
+            </div>
+
+            <div class="mb-3">
+                <strong> User Name / Mail ID : </strong>
+                <span>{{user.user_name}}</span>
+            </div>
+
+            <div class="mb-3">
+                <strong> Stream / Subjects : </strong>
+                <span>{{user.stream}}</span>
+            </div>
+
+            <div class="mb-3">
+                <strong> DOB : </strong>
+                <span>{{user.DOB}}</span>
+            </div>
+
+            <div class="mb-3">
+                <strong> Password : </strong>
+                <span>xxxxxxxx</span>
+                <br>
+                <a href="/mail_password">Frogot Password?</a>
+            </div>
+
+            <div class="mb-3">
+              <strong> Your ID : </strong>
+              <span>{{user.id}}</span>
+            </div>
+        
+        </div>
+
+        <br>
+
+        <a href="/user_dashboard/{{user.id}}" class="btn btn-outline-primary"> Back to Home </a>
+
+    </div>
+
+
+    <div class="text-center mt-5">
+        <span class="fw-bold center-word">NOTE : </span> 
+        <span class="fw-bold remaining-text">If you want to update your details ---> Contact the Administrator</span>
+    </div>
+    <style>
+        .center-word {
+            color: red;
+            font-size: 1.5rem;
+        }
+        .remaining-text {
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+    </style>
+    
+{% endblock %}
